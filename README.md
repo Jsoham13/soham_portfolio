@@ -72,7 +72,7 @@ All personal details, projects, skills, certifications, leadership roles, educat
   2. Add `GEMINI_API_KEY` with your Google AI Studio API key.
   3. (Recommended) Add `ALLOWED_ORIGIN` set to your deployed domain (for example `https://sohamjoshi.vercel.app`) to restrict CORS in production.
   4. Redeploy so the updated environment variables take effect.
-- **Changing the Gemini Model:** Update the `GEMINI_MODEL` constant at the top of `api/chat.js` (default: `"gemini-2.5-flash"`).
+- **Changing the Gemini Model:** Update the `GEMINI_MODEL` constant at the top of `api/chat.js` (default: `"gemini-3.5-flash-lite"`).
 
 ## Deploying to Vercel
 - **Option A (GitHub Integration):** Push this repository to GitHub, import it in [vercel.com/new](https://vercel.com/new), keep Framework Preset as **Other** (no build command needed), add `GEMINI_API_KEY` in Environment Variables, and deploy.

@@ -4,7 +4,7 @@
  * so GEMINI_API_KEY never reaches the browser.
  */
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
 
 const MAX_MESSAGES = 10;
 const MAX_MESSAGE_LENGTH = 500;
@@ -301,6 +301,8 @@ async function handler(req, res) {
     });
 
     if (!response.ok) {
+      const errDetail = await response.text().catch(() => "");
+      console.error("Gemini upstream error:", response.status, errDetail.slice(0, 300));
       if (response.status === 429) {
         return sendJson(res, 429, {
           error: "Gemini rate limit reached. Please try again shortly.",
@@ -317,6 +319,7 @@ async function handler(req, res) {
     const parts = data?.candidates?.[0]?.content?.parts;
     const reply = Array.isArray(parts)
       ? parts
+          .filter((p) => p?.thought !== true)
           .map((p) => (typeof p?.text === "string" ? p.text : ""))
           .join("")
           .trim()
