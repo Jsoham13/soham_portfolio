@@ -320,11 +320,11 @@
 .portrait-card__frame {
   position: relative;
   z-index: 1;
-  width: 184px;
-  height: 184px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   border: 5px solid var(--surface);
-  background: linear-gradient(145deg, var(--accent-soft) 0%, var(--accent) 100%);
+  background: var(--surface);
   box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
@@ -336,6 +336,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 16%;
 }
 
 .portrait-card__monogram {
@@ -381,11 +382,29 @@
 .about-copy {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .about-copy {
+    padding: var(--space-8);
+  }
+}
+
+.about-copy__paragraphs {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
 }
 
-.about-copy p {
+.about-copy__paragraphs p {
   color: var(--text);
+}
+
+.about-tags {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
 .quick-facts {
@@ -395,11 +414,31 @@
 }
 
 .quick-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--space-5);
   box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.quick-fact__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-fact__body {
+  min-width: 0;
 }
 
 .quick-fact__label {
@@ -408,12 +447,13 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-text);
-  margin-bottom: var(--space-1);
+  margin-bottom: 2px;
 }
 
 .quick-fact__value {
   font-weight: 600;
   color: var(--text);
+  line-height: 1.5;
 }
 
 /* Skills Cards */
@@ -677,7 +717,118 @@
   font-size: 0.9375rem;
 }
 
+/* Education Cards */
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.edu-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.edu-card__identity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.edu-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.edu-card__inst {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.edu-card__location {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.edu-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.edu-card__score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.edu-card__score strong {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.edu-card__score span {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.edu-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 /* Leadership Cards */
+.leadership-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.leadership-card--with-media {
+  align-items: flex-start;
+}
+
+@media (min-width: 520px) {
+  .leadership-card--with-media {
+    flex-direction: row;
+    gap: var(--space-5);
+  }
+}
+
+.leadership-card__photo {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.leadership-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
 .leadership-card__top {
   display: flex;
   flex-wrap: wrap;

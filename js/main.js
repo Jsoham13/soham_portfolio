@@ -20,6 +20,7 @@ const ICONS = {
   mail: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>`,
   phone: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
   pin: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+  graduation: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5"></path></svg>`,
   external: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
 };
 
@@ -90,8 +91,8 @@ function renderHero() {
       img.className = "portrait-card__img";
       img.src = profile.photo;
       img.alt = profile.name;
-      img.width = 184;
-      img.height = 184;
+      img.width = 200;
+      img.height = 200;
       img.loading = "eager";
       frame.appendChild(img);
     } else {
@@ -136,25 +137,50 @@ function renderAbout() {
 
   if (copy) {
     copy.textContent = "";
+    const textWrap = document.createElement("div");
+    textWrap.className = "about-copy__paragraphs";
     about.paragraphs.forEach((text) => {
       const p = document.createElement("p");
       p.textContent = text;
-      copy.appendChild(p);
+      textWrap.appendChild(p);
     });
+    copy.appendChild(textWrap);
+
+    if (Array.isArray(about.highlights) && about.highlights.length > 0) {
+      const tags = document.createElement("ul");
+      tags.className = "chip-list about-tags";
+      about.highlights.forEach((label) => {
+        const li = document.createElement("li");
+        li.className = "chip";
+        li.textContent = label;
+        tags.appendChild(li);
+      });
+      copy.appendChild(tags);
+    }
   }
 
   if (facts) {
     facts.textContent = "";
     about.quickFacts.forEach((fact) => {
       const card = document.createElement("div");
-      card.className = "quick-fact";
+      card.className = "quick-fact card--interactive";
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = "quick-fact__icon";
+      iconWrap.appendChild(createIconNode(fact.icon || "sparkles"));
+
+      const textWrap = document.createElement("div");
+      textWrap.className = "quick-fact__body";
+
       const dt = document.createElement("dt");
       dt.className = "quick-fact__label";
       dt.textContent = fact.label;
       const dd = document.createElement("dd");
       dd.className = "quick-fact__value";
       dd.textContent = fact.value;
-      card.append(dt, dd);
+
+      textWrap.append(dt, dd);
+      card.append(iconWrap, textWrap);
       facts.appendChild(card);
     });
   }
@@ -367,7 +393,23 @@ function renderLeadership() {
 
   PORTFOLIO_DATA.leadership.forEach((item) => {
     const card = document.createElement("article");
-    card.className = "card card--interactive";
+    card.className = `card card--interactive leadership-card${
+      item.image ? " leadership-card--with-media" : ""
+    }`;
+
+    if (item.image) {
+      const img = document.createElement("img");
+      img.className = "leadership-card__photo";
+      img.src = item.image;
+      img.alt = item.imageAlt || `${item.role} - ${item.organization}`;
+      img.loading = "lazy";
+      img.width = 112;
+      img.height = 112;
+      card.appendChild(img);
+    }
+
+    const content = document.createElement("div");
+    content.className = "leadership-card__content";
 
     const top = document.createElement("div");
     top.className = "leadership-card__top";
@@ -390,7 +432,8 @@ function renderLeadership() {
     desc.className = "leadership-card__desc";
     desc.textContent = item.description;
 
-    card.append(top, org, desc);
+    content.append(top, org, desc);
+    card.appendChild(content);
     grid.appendChild(card);
   });
 }
@@ -408,31 +451,67 @@ function renderEducation() {
     dot.className = "timeline-item__dot";
     dot.setAttribute("aria-hidden", "true");
 
-    const card = document.createElement("div");
-    card.className = "card card--interactive";
+    const card = document.createElement("article");
+    card.className = "card card--interactive edu-card";
 
-    const top = document.createElement("div");
-    top.className = "timeline-item__top";
+    const head = document.createElement("div");
+    head.className = "edu-card__head";
 
+    const headLeft = document.createElement("div");
+    headLeft.className = "edu-card__identity";
+
+    const iconBox = document.createElement("span");
+    iconBox.className = "edu-card__icon";
+    iconBox.appendChild(createIconNode("graduation"));
+
+    const titleGroup = document.createElement("div");
     const degree = document.createElement("h3");
     degree.className = "timeline-item__title";
     degree.textContent = edu.degree;
+
+    const inst = document.createElement("p");
+    inst.className = "edu-card__inst";
+    inst.textContent = edu.institution;
+
+    const location = document.createElement("p");
+    location.className = "edu-card__location";
+    location.textContent = edu.location;
+
+    titleGroup.append(degree, inst, location);
+    headLeft.append(iconBox, titleGroup);
 
     const period = document.createElement("span");
     period.className = "timeline-item__period";
     period.textContent = edu.period;
 
-    top.append(degree, period);
+    head.append(headLeft, period);
 
-    const inst = document.createElement("p");
-    inst.className = "timeline-item__org";
-    inst.textContent = edu.institution;
+    const footer = document.createElement("div");
+    footer.className = "edu-card__footer";
 
-    const score = document.createElement("p");
-    score.className = "timeline-item__desc";
-    score.textContent = edu.score;
+    const scoreBadge = document.createElement("div");
+    scoreBadge.className = "edu-card__score";
+    const scoreValue = document.createElement("strong");
+    scoreValue.textContent = `CGPI ${edu.scoreValue}`;
+    const scoreLabel = document.createElement("span");
+    scoreLabel.textContent = edu.scoreLabel === "CGPI" ? "Cumulative Grade" : edu.scoreLabel.replace(/^CGPI\s*/i, "");
+    scoreBadge.append(scoreValue, scoreLabel);
 
-    card.append(top, inst, score);
+    const metaChips = document.createElement("div");
+    metaChips.className = "edu-card__chips";
+
+    const levelChip = document.createElement("span");
+    levelChip.className = "chip chip--soft";
+    levelChip.textContent = edu.shortDegree;
+
+    const statusChip = document.createElement("span");
+    statusChip.className = "chip";
+    statusChip.textContent = edu.status;
+
+    metaChips.append(levelChip, statusChip);
+    footer.append(scoreBadge, metaChips);
+
+    card.append(head, footer);
     li.append(dot, card);
     list.appendChild(li);
   });

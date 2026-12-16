@@ -25,7 +25,7 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/Jsoham13",
     githubLabel: "github.com/Jsoham13",
     resumeUrl: "./assets/Soham_Joshi_Resume.pdf", // TODO: Replace PDF in /assets/ with your final resume
-    photo: "", // TODO: Add profile photo path e.g. "./assets/img/profile.jpg"
+    photo: "./assets/img/profile.jpg",
     siteUrl: "", // TODO: Add deployed Vercel URL e.g. "https://soham-joshi.vercel.app"
   },
 
@@ -48,21 +48,29 @@ export const PORTFOLIO_DATA = {
     eyebrow: "About Me",
     title: "Building reliable web applications with modern stacks",
     paragraphs: [
-      "I am Soham Suhas Joshi, a fresher full-stack developer based in Alibag, Maharashtra, India, currently pursuing a Master of Computer Applications (MCA) at Finolex Academy of Management & Technology, Ratnagiri (2025–2027 expected, CGPI 7.62 up to Sem II) after completing my B.Sc. in Computer Science in Dapoli (CGPI 7.27).",
-      "My development work spans the MERN stack and Next.js with TypeScript—designing RESTful APIs, MongoDB schemas, role-based JWT authentication, and responsive interfaces—alongside hands-on training in Generative AI, LLM fundamentals, prompt engineering, and Google Cloud Vertex AI.",
+      "I am a fresher full-stack developer from Alibag, Maharashtra, focused on building practical, responsive web applications with the MERN stack and Next.js. I enjoy working across the stack—from designing RESTful APIs, MongoDB and MySQL databases, and role-based JWT authentication to crafting clean React and TypeScript interfaces.",
+      "Alongside full-stack development, I am pursuing my MCA while exploring Generative AI, LLM fundamentals, prompt engineering, and Google Cloud Vertex AI. On campus, I also contribute to student initiatives through event coordination and financial management.",
+    ],
+    highlights: [
+      "MERN Stack",
+      "Next.js & TypeScript",
+      "Generative AI & Vertex AI",
     ],
     quickFacts: [
       {
+        icon: "pin",
         label: "Location",
         value: "Alibag, Maharashtra, India",
       },
       {
+        icon: "graduation",
         label: "Education",
-        value: "MCA (2025–2027, CGPI 7.62 up to Sem II) · B.Sc. CS (CGPI 7.27)",
+        value: "MCA Candidate · B.Sc. Computer Science",
       },
       {
+        icon: "sparkles",
         label: "Focus",
-        value: "Full-Stack Web Development (MERN, Next.js) & Generative AI",
+        value: "Full-Stack Web (MERN, Next.js) & Generative AI",
       },
     ],
   },
@@ -200,6 +208,8 @@ export const PORTFOLIO_DATA = {
       period: "2026",
       description:
         "Coordinated a college technical event with multiple competitions; worked with faculty and student volunteers.",
+      image: "./assets/img/event-coordinator.webp",
+      imageAlt: "Soham Suhas Joshi as Event Coordinator at Excellentia 2K26",
     },
     {
       role: "Finance Manager",
@@ -207,21 +217,31 @@ export const PORTFOLIO_DATA = {
       period: "2026",
       description:
         "Budgeting, expense tracking and fund allocation for student activities.",
+      image: "",
+      imageAlt: "",
     },
   ],
 
   education: [
     {
       degree: "Master of Computer Applications (MCA)",
-      institution: "Finolex Academy of Management & Technology, Ratnagiri",
+      shortDegree: "Postgraduate",
+      institution: "Finolex Academy of Management & Technology",
+      location: "Ratnagiri, Maharashtra",
       period: "2025–2027 (expected)",
-      score: "CGPI 7.62 up to Sem II",
+      scoreValue: "7.62",
+      scoreLabel: "CGPI (up to Sem II)",
+      status: "Currently Pursuing",
     },
     {
       degree: "B.Sc. Computer Science",
-      institution: "Dapoli Urban Bank Senior Science College, Dapoli",
+      shortDegree: "Undergraduate",
+      institution: "Dapoli Urban Bank Senior Science College",
+      location: "Dapoli, Maharashtra",
       period: "2022–2025",
-      score: "CGPI 7.27",
+      scoreValue: "7.27",
+      scoreLabel: "CGPI",
+      status: "Completed",
     },
   ],
 

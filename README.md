@@ -84,7 +84,7 @@ All personal details, projects, skills, certifications, leadership roles, educat
 ## Placeholders Checklist Before Going Live
 - [ ] **Project Live URLs:** Fill in `liveUrl` for Prescripto, StreamSpace, and KonkanExplore in `js/data.js` (buttons appear automatically once set).
 - [ ] **Project Screenshots:** Add project screenshot images under `assets/img/` and set each project's `image` field in `js/data.js`.
-- [ ] **Profile Photo:** Add your portrait image (e.g., `assets/img/profile.jpg`) and set `profile.photo` in `js/data.js`.
+- [x] **Profile Photo:** Added `assets/img/profile.jpg` (Hero) and `assets/img/event-coordinator.webp` (Leadership) in `js/data.js`.
 - [ ] **Official Resume PDF:** Replace the placeholder `assets/Soham_Joshi_Resume.pdf` with your final formatted resume PDF.
 - [ ] **Optional Contact Form Endpoint:** Add your Formspree endpoint to `contact.formspreeEndpoint` in `js/data.js` if you want direct form submissions instead of the default `mailto:` flow.
 - [ ] **Canonical / OG URLs & CORS Origin:** Update `siteUrl` in `js/data.js`, add `<link rel="canonical" ...>` / full OG image URL in `index.html` if desired, and set `ALLOWED_ORIGIN` in Vercel Environment Variables.

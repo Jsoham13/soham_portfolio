@@ -316,7 +316,7 @@
 @media (min-width: 900px) {
   .about-layout {
     grid-template-columns: 1.35fr 0.95fr;
-    align-items: start;
+    align-items: stretch;
   }
 }
 
