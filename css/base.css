@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Base Styles, Design Tokens & Accessibility Foundations
+   Light-First Warm Off-White & Soft Periwinkle Palette
+   ========================================================================== */
+
+:root {
+  /* Core Palette (Light First — Default) */
+  --bg: #F8F6F1;
+  --surface: #FFFFFF;
+  --surface-soft: #F0EDE6;
+  --text: #1F2328;
+  --text-muted: #6B7280;
+  --text-muted-on-bg: #555D6A;
+  --border: #E7E3DA;
+  --border-strong: #D6D0C4;
+
+  /* Single Accent (Soft Periwinkle) */
+  --accent: #7C9CFF;
+  --accent-hover: #6589FA;
+  --accent-soft: #E6ECFF;
+  --accent-text: #3B5BDB;
+  --text-on-accent: #141923;
+
+  /* Semantic Status */
+  --status-ok: #15803D;
+  --status-ok-bg: #ECFDF5;
+  --status-error: #B91C1C;
+  --status-error-bg: #FEF2F2;
+
+  /* Glass & Shadows */
+  --nav-glass: rgba(255, 255, 255, 0.86);
+  --shadow-xs: 0 2px 8px rgba(31, 35, 40, 0.04);
+  --shadow-sm: 0 8px 24px rgba(31, 35, 40, 0.05);
+  --shadow-md: 0 16px 40px rgba(31, 35, 40, 0.08);
+  --shadow-accent: 0 10px 24px rgba(124, 156, 255, 0.30);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radii & Layout */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --container-max: 1200px;
+
+  /* Motion */
+  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-reveal: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #121622;
+  --surface: #1A2030;
+  --surface-soft: #22293C;
+  --text: #F1F5F9;
+  --text-muted: #A1ACBF;
+  --text-muted-on-bg: #A7B2C5;
+  --border: #2B3449;
+  --border-strong: #39445E;
+
+  --accent: #8FA9FF;
+  --accent-hover: #A6BBFF;
+  --accent-soft: rgba(124, 156, 255, 0.16);
+  --accent-text: #A5BCFF;
+  --text-on-accent: #0F1420;
+
+  --status-ok: #4ADE80;
+  --status-ok-bg: rgba(74, 222, 128, 0.12);
+  --status-error: #FCA5A5;
+  --status-error-bg: rgba(248, 113, 113, 0.12);
+
+  --nav-glass: rgba(26, 32, 48, 0.85);
+  --shadow-xs: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.38);
+  --shadow-accent: 0 10px 26px rgba(143, 169, 255, 0.22);
+
+  color-scheme: dark;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--text);
+}
+
+/* Focus Visible */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Skip Link & Screen Reader Helpers */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 2000;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-md);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scroll Reveal (progressive: visible by default, animated only when .js-ready is added) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--transition-reveal), transform var(--transition-reveal);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
